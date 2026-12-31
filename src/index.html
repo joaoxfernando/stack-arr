@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador Docker Compose — Stack *arr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Gerador Docker Compose — Stack *arr</h1>
+      <p>Selecione os serviços, ajuste seus caminhos no Linux e gere o <code>docker-compose.yml</code> pronto para uso.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div class="card">
+        <h2>Configurações globais</h2>
+        <div class="grid-inputs">
+          <label>
+            PUID
+            <input type="text" id="puid" value="1000" />
+          </label>
+          <label>
+            PGID
+            <input type="text" id="pgid" value="1000" />
+          </label>
+          <label>
+            Timezone (TZ)
+            <input type="text" id="tz" value="America/Sao_Paulo" />
+          </label>
+          <label>
+            Nome da rede Docker
+            <input type="text" id="networkName" value="media_net" />
+          </label>
+          <label class="full">
+            Caminho base das configs (no host)
+            <input type="text" id="configPath" value="./config" />
+          </label>
+          <label class="full">
+            Caminho único de mídia e downloads (hardlinks)
+            <input type="text" id="dataPath" value="/data" />
+          </label>
+          <label class="full">
+            Sufixo do domínio local (Nginx)
+            <div class="domain-picker">
+              <select id="domainPreset">
+              <option value="arr.local" selected>arr.local</option>
+              <option value="redelocal">redelocal</option>
+              <option value="myhome">myhome</option>
+              <option value="home.arpa">home.arpa</option>
+              <option value="custom">Personalizado...</option>
+              </select>
+              <input type="text" id="domainBase" value="arr.local" placeholder="ex.: redelocal ou myhome" />
+              </div>
+              <small class="domain-preview">
+              Exemplo de acesso: <code id="domainPreviewText">https://qb.arr.local</code>
+              </small>
+          </label>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Serviços</h2>
+        <div id="servicesContainer"></div>
+      </div>
+    </section>
+
+    <section class="panel output">
+      <div id="alertsContainer"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>docker-compose.yml</h2>
+          <div class="actions">
+            <button type="button" id="copyYamlBtn">Copiar</button>
+            <button type="button" id="downloadYamlBtn" class="primary">Baixar .yml</button>
+          </div>
+        </div>
+        <pre><code id="yamlOutput"></code></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Criar pastas no Linux (mkdir -p)</h2>
+          <button type="button" id="copyMkdirBtn">Copiar</button>
+        </div>
+        <pre><code id="mkdirOutput"></code></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Nginx (stack.conf)</h2>
+          <div class="actions">
+            <button type="button" id="copyNginxBtn">Copiar</button>
+            <button type="button" id="downloadNginxBtn" class="primary">Baixar .conf</button>
+          </div>
+        </div>
+        <pre><code id="nginxOutput"></code></pre>
+      </div>
+    </section>
+    </section>
+  </main>
+
+  <script src="./js/services.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
