@@ -279,7 +279,7 @@ SERVICES_CATALOG = [
     containerName: "seerr",
     init: true,
     ports: ["5055:5055"],
-    volumes: ["seerr-data:/app/config"],
+    volumes: ["{{CONFIG_PATH}}/seerr:/app/config"],
     environment: {
       LOG_LEVEL: "debug",
       TZ: "{{TZ}}"
@@ -294,7 +294,9 @@ SERVICES_CATALOG = [
     securityOpt: ["no-new-privileges"],
     capDrop: ["ALL"],
     restart: "unless-stopped",
-    nginx: { subdomain: "seerr", upstreamPort: 5055 }
+    hostDirs: ["{{CONFIG_PATH}}/seerr"],
+    nginx: { subdomain: "seerr", upstreamPort: 5055 },
+
   }
 ];
 
